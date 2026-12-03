@@ -1,0 +1,10 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^README\.Rmd$
+^\.github$
+^LICENSE\.md$
+^CITATION\.cff$
+^codemeta\.json$
+^parity$
+^realdata$
+^CONTRIBUTING-NUMERICS\.md$

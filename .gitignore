@@ -1,0 +1,11 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rcheck/
+selectionfragility_*.tar.gz
+inst/doc
+
+# parity: large release-tier fixtures are regenerated locally
+parity/fixtures/large/
+realdata/results/

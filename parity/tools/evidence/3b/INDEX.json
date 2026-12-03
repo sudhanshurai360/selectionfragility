@@ -1,0 +1,368 @@
+{
+ "format": 1,
+ "folder": "parity/tools/evidence/3b",
+ "about": "Scripts behind 8.7 numbers that set a limit or a normative rule. Self-contained: helpers are only in this folder; the package is loaded from a path given on the command line. Nothing in the packages or the harness imports this folder.",
+ "placeholders": "<PY_BASELINE> = `git archive ca02a7d` of the Python repo, extracted; <R_BASELINE> = `git archive 8e54944` of the R repo, extracted; <WORK_DIR> = any scratch folder outside the repositories; <EVIDENCE> = this folder. Commands run from parity/tools/evidence/3b/; `python3` is the Python 3.13 environment of parity/tools/requirements-parity.txt (the scripts need NumPy), and R needs devtools. Set PYTHONDONTWRITEBYTECODE=1 so no __pycache__ is left in the folder.",
+ "machine_note": "Reruns 2026-11-21 on the same machine as the originals; 1-min load 1.2-2.4 during the reruns (originals 2.6-7.8 where recorded). Timing entries compare ratios, not absolute times.",
+ "not_covered": [
+  "G0's limit 1.0 (.xsum vs today's .fsum): no prototype script; it is measured by parity/tools/speed_gate.R itself",
+  "G6's Python side and G2's weighted report/resolution_report class assignment: not limits set from a separate script"
+ ],
+ "entries": [
+  {
+   "id": "E3b-01",
+   "claim": "8.7.1 item 4: halving beta is unsound (wrong sums on this family when the first check comes at 1 or 2 pass totals; with the first check at 3 the family cannot detect it, which is a limit of the family, not of the schedule)",
+   "script": [
+    "halving_n510.py"
+   ],
+   "command": "python3 halving_n510.py",
+   "seed": "none (deterministic grid: r in {0.31,0.35,0.4,0.45,0.49} x k in 0..2047)",
+   "inputs": "generated in the script ([1.0, x1, v x 508], n = 510; and [A, ulp(A)/2, -48d] + 59 x [d]); exact reference by Fraction",
+   "code": "prototype in halving_n510.py (spec-literal extraction with the early exit; first check at cf totals, beta scaled by 2^fe)",
+   "env": {
+    "os": "macOS 26.5.1 arm64",
+    "cpu": "Apple M5",
+    "python": "3.13.15",
+    "numpy": "2.4.4",
+    "r": "4.6.2 (aarch64-apple-darwin25.6.0)",
+    "jsonlite": "2.0.0",
+    "devtools": "2.5.2",
+    "load": "1-min 2.4"
+   },
+   "output": [
+    "n=510 family cf=1: total 10240, beta wrong 0, beta/2 wrong 503",
+    "n=510 family cf=2: total 10240, beta wrong 0, beta/2 wrong 503",
+    "n=510 family cf=3: total 10240, beta wrong 0, beta/2 wrong 0",
+    "  [A,h,-48d]+59x[d] cf=1: beta ok True, beta/2 ok False"
+   ],
+   "original_output": "spec draft 8: 503 of 10,240 draws wrong under beta/2 with first checks at 1 or 2 totals, none when the first check comes at 3 totals; the [A, ulp(A)/2, -48d] + 59 x [d] vector also fails beta/2 (output file not saved; spec text is the record)",
+   "kind": "count",
+   "date": "2026-11-20",
+   "rerun_date": "2026-11-21",
+   "rerun_result": "match (exact)"
+  },
+  {
+   "id": "E3b-02",
+   "claim": "8.7.1 item 4 / 8.7.5 mutant check: beta * 2^-8 fails 774 of 3,724 vectors (817 with a check before the first pass, 2 with the first check at 2 totals); the reference exit is exact and fires on 717 (702 from 2 totals); both languages",
+   "script": [
+    "gen_cases.py",
+    "sched_mutants.py",
+    "sched_mutants.R",
+    "gge.R",
+    "fsum_extract.R"
+   ],
+   "command": "(cd <WORK_DIR> && python3 <EVIDENCE>/gen_cases.py); python3 sched_mutants.py <WORK_DIR>; Rscript sched_mutants.R <WORK_DIR>",
+   "seed": "numpy default_rng(20261121) in gen_cases.py",
+   "inputs": {
+    "generator": "gen_cases.py",
+    "cases.bin md5": "c2911d27061fa459eae92496a7a10fa5",
+    "expected.bin md5": "50ba2f6787d8ef1431cd91249b430b83",
+    "generator line": "3724 cases; 521 Fraction-checked, fsum mismatches: 0 ; total elements 6704089"
+   },
+   "code": "prototype in sched_mutants.py and gge.R (.xsum_ee with check_from and beta exponent arguments)",
+   "env": {
+    "os": "macOS 26.5.1 arm64",
+    "cpu": "Apple M5",
+    "python": "3.13.15",
+    "numpy": "2.4.4",
+    "r": "4.6.2 (aarch64-apple-darwin25.6.0)",
+    "jsonlite": "2.0.0",
+    "devtools": "2.5.2",
+    "load": "1-min 2.4"
+   },
+   "output": [
+    "cf=1 twoadd=False beta2^0: wrong 0 fired 717",
+    "cf=1 twoadd=False beta2^-8: wrong 774 fired 1461",
+    "cf=0 twoadd=False beta2^-8: wrong 817 fired 1509",
+    "cf=2 twoadd=False beta2^0: wrong 0 fired 702",
+    "cf=2 twoadd=False beta2^-8: wrong 2 fired 704",
+    "R cf 1 betaexp -8 wrong 774",
+    "R cf 0 betaexp -8 wrong 817",
+    "R cf 2 betaexp -8 wrong 2",
+    "R cf 0|1|2 betaexp 0 wrong 0"
+   ],
+   "original_output": "spec draft 8 (0 mismatches on 3,724; exit fired on 717; beta*2^-8 fails 774, 817 with a check before the first pass, 2 at first check 2 which fires on 702); saved R output 2026-11-20: 'check_from=2 betaexp=0 mism 0 exits 702', 'check_from=0 betaexp=-8 mism 817 exits 1509', 'check_from=2 betaexp=-8 mism 2 exits 704'",
+   "note": "beta/2 (beta2^-1) is not detected by this vector set (0 wrong at every cf); E3b-01's n = 510 family is what kills it.",
+   "kind": "count",
+   "date": "2026-11-20",
+   "rerun_date": "2026-11-21",
+   "rerun_result": "match (exact, both languages)"
+  },
+  {
+   "id": "E3b-03",
+   "claim": "8.7.5: primitives.json stays under 15,000,000 bytes (a dry run of draft 5's families wrote 14.8 MB)",
+   "script": [
+    "cap15mb_dryrun_gen.py",
+    "cap15mb_dryrun_prim.py"
+   ],
+   "command": "python3 cap15mb_dryrun_gen.py <WORK_DIR>/primitives_dryrun.json",
+   "seed": "SEED = 20261121 (random.Random and numpy default_rng)",
+   "inputs": {
+    "generated": "primitives_dryrun.json (14,809,598 bytes, md5 3820af476c68ba3ea11fea2ccbd5f832)",
+    "side output primitives_dryrun.json.fam.json md5": "b5590c7a8bd60bcbc53210c7da34d5d0 (identical to the 2026-11-20 dry run's)"
+   },
+   "code": "prototype in cap15mb_dryrun_prim.py (draft-5 primitives with mutant switches)",
+   "env": {
+    "os": "macOS 26.5.1 arm64",
+    "cpu": "Apple M5",
+    "python": "3.13.15",
+    "numpy": "2.4.4",
+    "r": "4.6.2 (aarch64-apple-darwin25.6.0)",
+    "jsonlite": "2.0.0",
+    "devtools": "2.5.2",
+    "load": "1-min 2.4"
+   },
+   "output": [
+    "records 20071 baseline failures default/extract: 0 0",
+    "mutants all >= 10: True",
+    "size MB 14.809598"
+   ],
+   "original_output": "spec draft 8: 'a dry run of draft 5's families wrote 14.8 MB'; family-assignment file md5 b5590c7a8bd60bcbc53210c7da34d5d0",
+   "kind": "count",
+   "date": "2026-11-20",
+   "rerun_date": "2026-11-21",
+   "rerun_result": "match (exact: same byte count to 6 decimals of MB, identical family file md5)"
+  },
+  {
+   "id": "E3b-04",
+   "claim": "8.7.5 native tests: R never parses the 0x1pK form for subnormals (R reads 0x1p-1024 .. 0x1p-1074 as 0); Python's 0x0.<13 hex digits>p-1022 form is read exactly",
+   "script": [
+    "hex_parse_gen.py",
+    "hex_parse.R"
+   ],
+   "command": "python3 hex_parse_gen.py <WORK_DIR>; Rscript hex_parse.R <WORK_DIR>",
+   "seed": "none",
+   "inputs": {
+    "generator": "hex_parse_gen.py",
+    "pyhex.txt md5": "8596ca57930ee734134d45ea9fd6a32c (identical to the 2026-11-20 input)"
+   },
+   "code": "base R as.numeric() only (no package code)",
+   "env": {
+    "os": "macOS 26.5.1 arm64",
+    "cpu": "Apple M5",
+    "python": "3.13.15",
+    "numpy": "2.4.4",
+    "r": "4.6.2 (aarch64-apple-darwin25.6.0)",
+    "jsonlite": "2.0.0",
+    "devtools": "2.5.2",
+    "load": "1-min 2.4"
+   },
+   "output": [
+    "python-hex parse == P2: 2098 of 2098",
+    "2^k == P2: 2098",
+    "0x1pK misread: 51 range -1074 -1024 zeros 51"
+   ],
+   "original_output": "spec draft 8: 'R 4.6.2 on macOS arm64 reads 0x1p-1024 .. 0x1p-1074 as 0 (51 values, measured 2026-11-20)'",
+   "note": "0x1p-1023 parses correctly; the misread range is K <= -1024, as 8.7.5 now states (an earlier draft said 'K < -1022', a conservative superset).",
+   "kind": "count",
+   "date": "2026-11-20",
+   "rerun_date": "2026-11-21",
+   "rerun_result": "match (exact)"
+  },
+  {
+   "id": "E3b-05",
+   "claim": "8.7.6 building-block limits 3.0 (G1, G2) and 5.0 (G3-G4; G5 extended by policy): public pooled_winner, today vs K-row exact sum (Python 0.86/1.25/2.03/3.60x, R 2.28/2.56/3.43/4.37x at K,T = 2,12 / 5,200 / 10,5000 / 10,60000)",
+   "script": [
+    "gate_blocks.py",
+    "gate_blocks.R",
+    "fsum_extract.R"
+   ],
+   "command": "python3 gate_blocks.py <PY_BASELINE>/src; Rscript gate_blocks.R <R_BASELINE>",
+   "seed": "none (pinned data x[k,t] = 1 + k/100 + ((7919t + 104729k) mod 1009)/1009 - 0.5)",
+   "inputs": "pinned data generated in the scripts",
+   "code": {
+    "python": "ca02a7d (today side)",
+    "r": "8e54944 (today side)",
+    "candidate": "prototype in the scripts"
+   },
+   "env": {
+    "os": "macOS 26.5.1 arm64",
+    "cpu": "Apple M5",
+    "python": "3.13.15",
+    "numpy": "2.4.4",
+    "r": "4.6.2 (aarch64-apple-darwin25.6.0)",
+    "jsonlite": "2.0.0",
+    "devtools": "2.5.2",
+    "load": "1-min 2.0-2.1"
+   },
+   "output": [
+    "Py public pooled_winner K=2 T=12: today 11us, exact 9us (0.87x)",
+    "Py public pooled_winner K=5 T=200: today 26us, exact 33us (1.25x)",
+    "Py public pooled_winner K=10 T=5000: today 93us, exact 192us (2.06x)",
+    "Py public pooled_winner K=10 T=60000: today 529us, exact 1857us (3.51x)",
+    "R public pooled_winner K=2 T=12: today 30us, exact 69us (2.27x)",
+    "R public pooled_winner K=5 T=200: today 47us, exact 115us (2.43x)",
+    "R public pooled_winner K=10 T=5000: today 485us, exact 1610us (3.32x)",
+    "R public pooled_winner K=10 T=60000: today 4082us, exact 18777us (4.60x)"
+   ],
+   "original_output": "spec draft 8 table (output files not saved): Python 0.86/1.25/2.03/3.60x; R 2.28/2.56/3.43 (reruns 3.3-4.9)/4.37 (reruns 4.1-4.4)x",
+   "kind": "timing",
+   "date": "2026-11-20",
+   "rerun_date": "2026-11-21",
+   "rerun_result": "within +-25% at every size (largest move R K=10 T=60000 4.60 vs 4.37, +5%)"
+  },
+  {
+   "id": "E3b-06",
+   "claim": "8.7.6 user-facing loop limits 1.5 (G1, G2) and 2.0 (G3, G4): winner_stability with an exact-wmean pooled_winner, no validation (Python 0.38/0.78/1.19/1.28x, R 0.78/1.12/1.46/1.42x)",
+   "script": [
+    "gate_loops.py",
+    "gate_loops.R",
+    "fsum_extract.R"
+   ],
+   "command": "python3 gate_loops.py <PY_BASELINE>/src; Rscript gate_loops.R <R_BASELINE>",
+   "seed": "Python np.random.RandomState(3) panels; R set.seed(3); winner_stability default seeds",
+   "inputs": "unweighted random normal panels generated in the scripts",
+   "code": {
+    "python": "ca02a7d (today side)",
+    "r": "8e54944 (today side)",
+    "candidate": "prototype in the scripts"
+   },
+   "env": {
+    "os": "macOS 26.5.1 arm64",
+    "cpu": "Apple M5",
+    "python": "3.13.15",
+    "numpy": "2.4.4",
+    "r": "4.6.2 (aarch64-apple-darwin25.6.0)",
+    "jsonlite": "2.0.0",
+    "devtools": "2.5.2",
+    "load": "1-min 1.5-1.6"
+   },
+   "output": [
+    "K=2 T=12 n_boot=2000: today 0.047s (1.00x, 0.7370); hybrid 0.038s (0.81x, 0.7370); hybrid+H5 0.018s (0.38x, 0.7370)",
+    "K=5 T=200 n_boot=2000: today 0.127s (1.00x, 0.7735); hybrid 0.136s (1.07x, 0.7735); hybrid+H5 0.100s (0.78x, 0.7735)",
+    "K=10 T=5000 n_boot=200: today 0.075s (1.00x, 0.9250); hybrid 0.101s (1.35x, 0.9250); hybrid+H5 0.090s (1.21x, 0.9250)",
+    "K=10 T=60000 n_boot=50: today 0.137s (1.00x, 1.0000); hybrid 0.192s (1.40x, 1.0000); hybrid+H5 0.176s (1.29x, 1.0000)",
+    "R K=2 T=12 n_boot=2000: today 0.079s (1.00x, 0.7500); exact 0.090s (1.14x, 0.7500); exact+H5 0.073s (0.92x, 0.7500)",
+    "R K=5 T=200 n_boot=2000: today 0.146s (1.00x, 0.6860); exact 0.195s (1.34x, 0.6860); exact+H5 0.167s (1.14x, 0.6860)",
+    "R K=10 T=5000 n_boot=200: today 0.150s (1.00x, 0.7550); exact 0.254s (1.69x, 0.7550); exact+H5 0.215s (1.43x, 0.7550)",
+    "R K=10 T=60000 n_boot=50: today 0.480s (1.00x, 0.8600); exact 0.807s (1.68x, 0.8600); exact+H5 0.693s (1.44x, 0.8600)"
+   ],
+   "original_output": "spec draft 8 table (output files not saved): Python exact+H5 0.018/0.100/0.092/0.178 s = 0.38/0.78/1.19/1.28x; R 0.78/1.12/1.46/1.42x (R reruns 0.85-0.95, 1.02-1.14, 1.46-1.53, 1.48-1.55)",
+   "kind": "timing",
+   "date": "2026-11-20",
+   "rerun_date": "2026-11-21",
+   "rerun_result": "within +-25% (largest move R K=2 T=12 0.92 vs 0.78, +18%, inside the stated rerun range 0.85-0.95); stabilities equal today's in every row"
+  },
+  {
+   "id": "E3b-07",
+   "claim": "8.7.6 G5 limits winner_stability 2.5 and pivot_agreement 2.0, and the need for the certified early exit (without it the G5 loops run about 11-20x)",
+   "script": [
+    "g5_loops.py",
+    "bench_py.py",
+    "gge.py",
+    "kstar.py",
+    "g5_loops.R",
+    "kstar.R",
+    "gge.R",
+    "fsum_extract.R"
+   ],
+   "command": "python3 g5_loops.py <PY_BASELINE>/src; Rscript g5_loops.R <R_BASELINE>",
+   "seed": "Python default_rng(1) resample/subsample indices; R set.seed(1)",
+   "inputs": "pinned data, weights 1 + (t mod 7)/7 (typical) and 0.99^(T-t) (decay), generated in the scripts",
+   "code": {
+    "python": "ca02a7d (today side)",
+    "r": "8e54944 (today side)",
+    "candidate": "prototype in gge.py / gge.R (rex = no exit, ee = certified early exit), kstar.py / kstar.R"
+   },
+   "env": {
+    "os": "macOS 26.5.1 arm64",
+    "cpu": "Apple M5",
+    "python": "3.13.15",
+    "numpy": "2.4.4",
+    "r": "4.6.2 (aarch64-apple-darwin25.6.0)",
+    "jsonlite": "2.0.0",
+    "devtools": "2.5.2",
+    "load": "1-min 1.3"
+   },
+   "output": [
+    "PY winner_stability-like T=60000 decay  : today   0.86ms/res ... | plan(rex)  13.39ms/res (15.64x) | ee   1.65ms/res (1.92x)",
+    "PY pivot-like          T=60000 decay  : today    14.4ms/sub ... | plan(rex+bisect)   155.2ms/sub (10.79x) | ee+verify    12.5ms/sub (0.87x)",
+    "R winner_stability-like T=60000 decay  : today   6.52ms/res ... | plan(rex)  94.84ms/res (14.54x) | ee  11.19ms/res (1.72x)",
+    "R pivot-like          T=60000 decay  : today    57.7ms/sub ... | plan(rex+bisect)  1039.6ms/sub (18.01x) | ee+verify    62.6ms/sub (1.08x)"
+   ],
+   "original_output": "saved reproduction 2026-11-20: PY ws decay T=60000 rex 15.57x, ee 1.93x; PY pivot rex 10.83x, ee 0.87x; R ws rex 14.78x, ee 1.71x; R pivot rex 16.76x, ee 1.01x. Spec draft 8 quotes an earlier run (not saved): Python 2.05 / 0.83, R 2.18 / 1.02",
+   "kind": "timing",
+   "date": "2026-11-20",
+   "rerun_date": "2026-11-21",
+   "rerun_result": "within +-25% of the saved output in every row; against the spec's unsaved earlier figures R ws 1.72 vs 2.18 (-21%) and Python ws 1.92 vs 2.05 (-6%), i.e. faster than the figures the limit was set from"
+  },
+  {
+   "id": "E3b-08",
+   "claim": "8.7.6 G5 decision_breakdown limit 2.0 (estimate-then-verify k* search with the early exit)",
+   "script": [
+    "kstar.py",
+    "gge.py",
+    "g5_decision_breakdown.R",
+    "kstar.R",
+    "gge.R",
+    "fsum_extract.R"
+   ],
+   "command": "python3 kstar.py <PY_BASELINE>/src; Rscript g5_decision_breakdown.R <R_BASELINE>",
+   "seed": "Python default_rng(4) for the 6,000-run k* oracle check; timed panels pinned",
+   "inputs": "pinned data; weights unit, typical, 0.99^(T-t)",
+   "code": {
+    "python": "ca02a7d (today side)",
+    "r": "8e54944 (today side)",
+    "candidate": "prototype in kstar.py / kstar.R"
+   },
+   "env": {
+    "os": "macOS 26.5.1 arm64",
+    "cpu": "Apple M5",
+    "python": "3.13.15",
+    "numpy": "2.4.4",
+    "r": "4.6.2 (aarch64-apple-darwin25.6.0)",
+    "jsonlite": "2.0.0",
+    "devtools": "2.5.2",
+    "load": "1-min 1.3"
+   },
+   "output": [
+    "k* vs brute-force fsum oracle: 6000 runs, mismatches 0",
+    "T=60000 decay   decision_breakdown today     7.9ms k*=2 (proto min k*=2) | rex+bisect   184.5ms (23.3x, ...) | ee+verify    14.1ms ( 1.8x, 2.0 sums/opp)",
+    "R T=60000 decay   decision_breakdown today 60.1ms k*=2 (proto 2) | rex+bisect 1214.2ms (20.2x, ...) | ee+verify 61.0ms (1.0x, 2.0 sums/opp)"
+   ],
+   "original_output": "saved reproduction 2026-11-20: Python oracle 6000 runs 0 mismatches; Python T=60000 decay ee+verify 1.8x (rex+bisect 23.3x); R ee+verify 1.1x (rex+bisect 20.4x). Spec draft 8 quotes Python 1.4 / R 1.0 from an unsaved earlier run",
+   "kind": "timing",
+   "date": "2026-11-20",
+   "rerun_date": "2026-11-21",
+   "rerun_result": "count matches exactly (0 of 6000); timings within +-25% of the saved output (Python 1.8 vs 1.8, R 1.0 vs 1.1). NOT reproduced: the spec's Python 1.4x; reproducible value is 1.8x, 10% under the 2.0 limit (marginal; Python 'today' is a single un-repeated timing)"
+  },
+  {
+   "id": "E3b-09",
+   "claim": "8.7.6 G6 limit 2.5 and 8.7.1's one-addition combine of <= 2 pass totals (R loop about 1.8x with it)",
+   "script": [
+    "g6.R",
+    "g6_proto.R",
+    "fsum_extract.R"
+   ],
+   "command": "Rscript g6.R <R_BASELINE>",
+   "seed": "set.seed(3) for the 4,000-vector mismatch check; set.seed(0) per loop for resamples",
+   "inputs": "pinned data, unit weights",
+   "code": {
+    "r": "8e54944 (today side)",
+    "candidate": "prototype in g6_proto.R (.xsum6f = d7) and g6.R (.xsum7f = d7fast)"
+   },
+   "env": {
+    "os": "macOS 26.5.1 arm64",
+    "cpu": "Apple M5",
+    "python": "3.13.15",
+    "numpy": "2.4.4",
+    "r": "4.6.2 (aarch64-apple-darwin25.6.0)",
+    "jsonlite": "2.0.0",
+    "devtools": "2.5.2",
+    "load": "1-min 1.2"
+   },
+   "output": [
+    "fast-final mismatches vs d7: 0",
+    "K=200 T=12 today 0.126s d7 2.49x d7fast 1.94x",
+    "K=50 T=12 today 0.084s d7 2.38x d7fast 1.89x",
+    "K=200 T=200 today 0.226s d7 2.11x d7fast 1.81x",
+    "n=12: d7 6.77us d7fast 5.11us"
+   ],
+   "original_output": "2026-11-20 run (load 2.6-4.9): d7fast 1.83/2.46/1.76x, n=12 10.46 vs 7.70us; same-day rerun (load 4.2-7.8): d7fast 1.70/1.80/1.70x",
+   "kind": "timing",
+   "date": "2026-11-20",
+   "rerun_date": "2026-11-21",
+   "rerun_result": "count matches (0 mismatches); d7fast within +-25% of both saved runs (vs the rerun +14/+5/+6%; vs the first run +6/-23/+3%); all under the 2.5 limit. Marginal: the first run's K=50 T=12 point was 2.46x, and d7 (without the one-addition combine) is 2.38-2.49x, at the limit"
+  }
+ ]
+}

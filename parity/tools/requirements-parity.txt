@@ -1,0 +1,11 @@
+# The library versions the parity fixtures were built with (recorded in fixtures/env.json).
+# CI's pinned parity job installs exactly these on Python 3.13; rebuild the fixtures under them too.
+numpy==2.4.4
+scipy==1.17.1
+pandas==2.3.3
+arch==8.0.0
+statsmodels==0.14.6
+hypothesis==6.165.10
+pytest==9.0.3
+# The package's own reference lock is ../../requirements-lock.txt (a different purpose: the versions the
+# whole test suite was last verified against); the two need not match.

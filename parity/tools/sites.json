@@ -1,0 +1,450 @@
+{
+ "format": 1,
+ "about": "Coverage registry (parity/PARITY.md 8.7.5): every exported function and S3 method of both packages. Native tests fail when an export has no entry or an entry names no export. From steps 3-4 the reduction scanner and the H2 invariance test (step 3) and the site oracle and panel capture (step 4) read their lists from here (oracle_fields pending until step 4b).",
+ "functions": {
+  "ChangeReport": {
+   "py": true,
+   "r": false,
+   "sites": [],
+   "unchanged": true,
+   "phase4": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "LossPanel": {
+   "py": true,
+   "r": false,
+   "sites": [],
+   "unchanged": true,
+   "phase4": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "as.data.frame.loss_panel": {
+   "py": false,
+   "r": true,
+   "sites": [],
+   "unchanged": true,
+   "s3": true,
+   "phase4": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "breakdown_number": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S8",
+    "S9",
+    "S15"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "certified_tied_subset": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S8",
+    "S9",
+    "S15"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "compare": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S1",
+    "S20"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "concentration_share": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S12",
+    "S13"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "condorcet_status": {
+   "py": true,
+   "r": true,
+   "sites": [],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "condorcet_winner": {
+   "py": true,
+   "r": true,
+   "sites": [],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "decision_breakdown": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S8",
+    "S9",
+    "S15"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "exchangeable_benchmark": {
+   "py": true,
+   "r": true,
+   "sites": [],
+   "phase4": true,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "phase 4 (unchanged)"
+  },
+  "fragility": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S10",
+    "S11",
+    "S14"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "identified": {
+   "py": true,
+   "r": true,
+   "sites": [],
+   "phase4": true,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "phase 4 (unchanged)"
+  },
+  "load_loss_panel": {
+   "py": false,
+   "r": true,
+   "sites": [],
+   "unchanged": true,
+   "phase4": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "loss_panel": {
+   "py": false,
+   "r": true,
+   "sites": [],
+   "unchanged": true,
+   "phase4": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "mcb_bound": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S3",
+    "S5"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "mcs": {
+   "py": true,
+   "r": true,
+   "sites": [],
+   "phase4": true,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "phase 4 (unchanged)"
+  },
+  "mcs_size": {
+   "py": true,
+   "r": true,
+   "sites": [],
+   "phase4": true,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "phase 4 (unchanged)"
+  },
+  "minimum_detectable_edge": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S17",
+    "S18"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "model_confidence_set": {
+   "py": true,
+   "r": true,
+   "sites": [],
+   "phase4": true,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "phase 4 (unchanged)"
+  },
+  "per_period_winner": {
+   "py": true,
+   "r": true,
+   "sites": [],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "pivot_agreement": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S12"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "pooled_winner": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S1"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "print.change_report": {
+   "py": false,
+   "r": true,
+   "sites": [],
+   "unchanged": true,
+   "s3": true,
+   "phase4": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "print.loss_panel": {
+   "py": false,
+   "r": true,
+   "sites": [],
+   "unchanged": true,
+   "s3": true,
+   "phase4": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "print.selectionfragility_report": {
+   "py": false,
+   "r": true,
+   "sites": [],
+   "unchanged": true,
+   "s3": true,
+   "phase4": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "prop22_certifies": {
+   "py": true,
+   "r": true,
+   "sites": [],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "report": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S17",
+    "S18"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "resolution_report": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S3",
+    "S4",
+    "S5",
+    "S17",
+    "S18",
+    "S21"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "save_loss_panel": {
+   "py": false,
+   "r": true,
+   "sites": [],
+   "unchanged": true,
+   "phase4": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "selection_regret": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S6"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "significance_boundary": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S17",
+    "S18"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "summary.loss_panel": {
+   "py": false,
+   "r": true,
+   "sites": [
+    "S7"
+   ],
+   "s3": true,
+   "phase4": false,
+   "unchanged": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  },
+  "surprise_concentration": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S19"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "no weight-derived quantity"
+  },
+  "winner_stability": {
+   "py": true,
+   "r": true,
+   "sites": [
+    "S1",
+    "S10",
+    "S14"
+   ],
+   "phase4": false,
+   "unchanged": false,
+   "s3": false,
+   "oracle_fields": "pending (step 4b)",
+   "exclusions": [],
+   "h2": "scaled weights (3b)"
+  }
+ }
+}
