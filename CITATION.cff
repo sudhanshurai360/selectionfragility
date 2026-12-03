@@ -19,7 +19,8 @@ authors:
     orcid: "https://orcid.org/0009-0001-2447-0336"
     affiliation: "Independent Researcher"
     email: me@sudhanshurai.org
-version: 0.1.0.9000
+version: 1.0.0
+date-released: "2026-12-03"
 license: MIT
 repository-code: "https://github.com/sudhanshurai360/selectionfragility"
 keywords:
@@ -32,9 +33,13 @@ keywords:
   - reproducibility
   - R
 
-# No version-specific DOI yet -- this package has not had a GitHub release or Zenodo deposit as
-# of this file's creation (2026-11-17). Add an `identifiers:` block (type: doi) once a release is
-# cut and Zenodo mints one, mirroring the Python sibling package's CITATION.cff.
+# UPDATED 2026-12-03: v1.0.0 released -- the GitHub release was published and Zenodo minted the
+# version DOI 10.5281/zenodo.24769932, read directly from the live record (zenodo.org/records/24769932),
+# not guessed, mirroring the Python sibling package's CITATION.cff discipline.
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24769932
+    description: "The version-specific DOI for v1.0.0, minted by Zenodo on the GitHub release (2026-12-03). The concept DOI (always resolves to the latest version) is 10.5281/zenodo.24769931."
 
 # The accompanying paper is still unpublished (in journal review); no preferred-citation block
 # for it yet, for the same reason the Python sibling package's CITATION.cff omits one -- adding a

@@ -1,4 +1,6 @@
-# selectionfragility (development version)
+# selectionfragility 1.0.0 (2026-12-03)
+
+First stable release. Zenodo (this version): <https://doi.org/10.5281/zenodo.24769932> · concept DOI (always the latest version): <https://doi.org/10.5281/zenodo.24769931>
 
 * Bootstrap functions now pin the RNG kind (`RNGkind("Mersenne-Twister", "Inversion", "Rejection")`)
   before reseeding and restore the caller's `RNGkind` on exit, alongside the existing `.Random.seed`
