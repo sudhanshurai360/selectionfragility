@@ -214,4 +214,4 @@ see `tsutils::nemenyi()`'s MCB plot above.
 
 ## License
 
-MIT — see [LICENSE.md](LICENSE.md).
+MIT — see [LICENSE](LICENSE).
