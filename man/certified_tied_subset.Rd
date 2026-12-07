@@ -11,7 +11,7 @@ certified_tied_subset(L, w = NULL, z = 1.96)
 
 \item{w}{Optional numeric vector of per-period weights. Non-uniform weights are refused; weights
 that pass the uniformity test are replaced by equal weights, because Proposition 2.2 is proved for
-the unweighted k* (H1, parity/PARITY.md section 8.6).}
+the unweighted k* (see the package's R/Python parity contract notes).}
 
 \item{z}{Two-sided critical value (default 1.96, two-sided 5\%).}
 }

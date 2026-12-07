@@ -17,8 +17,8 @@ First stable release. Zenodo (this version): <https://doi.org/10.5281/zenodo.247
   Windows builds. R 4.1 users (including Ubuntu 22.04's packaged R 4.1.2) can install the 0.1.0 code with
   `remotes::install_github("sudhanshurai360/selectionfragility@v0.1.0")`.
 
-* Proposition 2.2 certificate on the equal-weights decision (parity contract item H1, `parity/PARITY.md`
-  section 8.6): `certified_tied_subset()` replaces weights that pass the uniformity test by equal
+* Proposition 2.2 certificate on the equal-weights decision (R/Python parity contract item H1):
+  `certified_tied_subset()` replaces weights that pass the uniformity test by equal
   weights, so on near-uniform weighted panels with discrete losses the subset can change (for example,
   losses a = c(4,4,3,2,3,1,1,2,4,3,2,2), b = c(2,2,4,0,1,2,3,2,1,0,1,0), c = c(3,2,1,2,2,2,2,3,0,0,3,4)
   with weights `rep(c(1, 1 + 1e-6, 1 - 1e-6), 4)` gave `"b"` and now give `c("b", "c")`). Exactly equal
@@ -36,7 +36,7 @@ First stable release. Zenodo (this version): <https://doi.org/10.5281/zenodo.247
   tie rule names the other model) and a false certificate; check the raw differences in that regime. A fix
   is planned.
 
-* Uniform magnitude caps (R/Python parity contract item E21, `parity/PARITY.md` section 8.4):
+* Uniform magnitude caps (R/Python parity contract item E21):
   every entry point now refuses losses above 1e100 in magnitude (including `pooled_winner()`, the
   resolution functions, `surprise_concentration()` and `breakdown_number()`), every weight check
   goes through one helper (weights finite, non-negative, not all zero, at most 1e100), the

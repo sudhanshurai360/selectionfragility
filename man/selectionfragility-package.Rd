@@ -14,12 +14,15 @@ Start at \code{\link[=loss_panel]{loss_panel()}} and \code{\link[=report]{report
 }
 \section{Running this package's bootstrap functions in parallel}{
 
-\code{\link[=mcs]{mcs()}}, \code{\link[=winner_stability]{winner_stability()}}, and \code{\link[=exchangeable_benchmark]{exchangeable_benchmark()}} all take a \verb{seed=} argument
-(default \code{0}), pin the RNG (\code{RNGkind("Mersenne-Twister", "Inversion", "Rejection")}) and reseed
-from it, then restore the caller's \code{RNGkind} and \code{.Random.seed} on exit, so their results
-neither depend on nor disturb the session's RNG state. Pinning the kind (not just the seed) is
-what makes a given \verb{seed=} reproduce the same numbers across R versions and across sessions that
-set a non-default \code{sample.kind} (R 3.6 changed \code{sample()}'s default algorithm). They are safe to call from
+Every function in this package that consumes randomness -- \code{\link[=mcs]{mcs()}}/\code{\link[=model_confidence_set]{model_confidence_set()}},
+\code{\link[=winner_stability]{winner_stability()}}, \code{\link[=exchangeable_benchmark]{exchangeable_benchmark()}}, \code{\link[=pivot_agreement]{pivot_agreement()}}, \code{\link[=compare]{compare()}},
+\code{\link[=mcs_size]{mcs_size()}}/\code{\link[=identified]{identified()}}, \code{\link[=resolution_report]{resolution_report()}}, and \code{\link[=report]{report()}} (which calls several of the
+above internally) -- takes a \verb{seed=} argument (default \code{0}), pins the RNG
+(\code{RNGkind("Mersenne-Twister", "Inversion", "Rejection")}) and reseeds from it, then restores the
+caller's \code{RNGkind} and \code{.Random.seed} on exit, so their results neither depend on nor disturb the
+session's RNG state. Pinning the kind (not just the seed) is what makes a given \verb{seed=} reproduce
+the same numbers across R versions and across sessions that set a non-default \code{sample.kind}
+(R 3.6 changed \code{sample()}'s default algorithm). They are all safe to call from
 \code{parallel::mclapply()}/\code{future}/\code{foreach} workers, provided each worker gets a \emph{different}
 seed: the same literal seed in every worker reproduces one bootstrap N times. Use e.g.
 \code{parallel::mclapply(1:4, function(s) winner_stability(L, seed = s))}.

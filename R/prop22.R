@@ -86,7 +86,7 @@ prop22_certifies <- function(k, T, z = 1.96) {
 #' @param L A named list `{model: vector}` or a `loss_panel`.
 #' @param w Optional numeric vector of per-period weights. Non-uniform weights are refused; weights
 #'   that pass the uniformity test are replaced by equal weights, because Proposition 2.2 is proved for
-#'   the unweighted k* (H1, parity/PARITY.md section 8.6).
+#'   the unweighted k* (see the package's R/Python parity contract notes).
 #' @param z Two-sided critical value (default 1.96, two-sided 5%).
 #' @return A sorted character vector of model names in the certified tied subset.
 #' @seealso [prop22_certifies()] (the underlying per-k* certificate), [mcs()]/[identified()]

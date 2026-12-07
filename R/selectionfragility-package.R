@@ -7,12 +7,15 @@
 #' Start at [loss_panel()] and [report()], or read `vignette("selectionfragility")` for a guided tour.
 #'
 #' @section Running this package's bootstrap functions in parallel:
-#' [mcs()], [winner_stability()], and [exchangeable_benchmark()] all take a `seed=` argument
-#' (default `0`), pin the RNG (`RNGkind("Mersenne-Twister", "Inversion", "Rejection")`) and reseed
-#' from it, then restore the caller's `RNGkind` and `.Random.seed` on exit, so their results
-#' neither depend on nor disturb the session's RNG state. Pinning the kind (not just the seed) is
-#' what makes a given `seed=` reproduce the same numbers across R versions and across sessions that
-#' set a non-default `sample.kind` (R 3.6 changed `sample()`'s default algorithm). They are safe to call from
+#' Every function in this package that consumes randomness -- [mcs()]/[model_confidence_set()],
+#' [winner_stability()], [exchangeable_benchmark()], [pivot_agreement()], [compare()],
+#' [mcs_size()]/[identified()], [resolution_report()], and [report()] (which calls several of the
+#' above internally) -- takes a `seed=` argument (default `0`), pins the RNG
+#' (`RNGkind("Mersenne-Twister", "Inversion", "Rejection")`) and reseeds from it, then restores the
+#' caller's `RNGkind` and `.Random.seed` on exit, so their results neither depend on nor disturb the
+#' session's RNG state. Pinning the kind (not just the seed) is what makes a given `seed=` reproduce
+#' the same numbers across R versions and across sessions that set a non-default `sample.kind`
+#' (R 3.6 changed `sample()`'s default algorithm). They are all safe to call from
 #' `parallel::mclapply()`/`future`/`foreach` workers, provided each worker gets a *different*
 #' seed: the same literal seed in every worker reproduces one bootstrap N times. Use e.g.
 #' `parallel::mclapply(1:4, function(s) winner_stability(L, seed = s))`.
